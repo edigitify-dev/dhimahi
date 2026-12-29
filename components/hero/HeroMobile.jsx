@@ -65,7 +65,7 @@ export default function HeroMobile({ active }) {
             <div className="absolute inset-x-0 bottom-0 flex h-[max(6.5rem,27vw)] items-center rounded-tl-[16vw] bg-[#f5e8d9] pr-[9vw] pb-[2vw] pl-[9.5vw] text-green">
                 {/* the curve that rises into the photo on the right */}
                 <i className="absolute right-0 bottom-full size-[11vw] bg-[radial-gradient(circle_at_0_0,#0000_calc(11vw_-_0.5px),#f5e8d9_11vw)]" />
-                <span className="font-display text-[4.2vw]">01</span>
+                {/* <span className="font-display text-[4.2vw]">01</span> */}
                 <i className="mx-[4vw] h-px w-[10.5vw] bg-current opacity-60" />
                 <p className="text-[2.7vw] uppercase leading-[1.7] tracking-[0.25em]">Spaces that<br />feel considered</p>
                 <a href="#about" aria-label="Explore Dhimahi" onClick={(e) => { e.preventDefault(); scrollToSection("#about"); }}

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-export default function Loader({ count }) {
+export default function Loader() {
     const sketch = useRef(null);
 
     useEffect(() => {
@@ -18,7 +18,9 @@ export default function Loader({ count }) {
                 <span className="text-2xl tracking-[0.35em]">DHIMAHI</span>
                 <span className="text-[0.75rem] tracking-[0.3em] before:mr-5 before:inline-block before:h-px before:w-8 before:bg-current before:align-middle before:content-[''] max-md:hidden">LOADING EXPERIENCE</span>
             </div>
-            <div className="absolute right-[3vw] bottom-[2vw] text-[length:clamp(5rem,13vw,13rem)] leading-none [transition:opacity_0.6s,filter_0.6s,visibility_0.6s] text-[#4a342c] group-[:not([data-phase=load])]/hero:invisible group-[:not([data-phase=load])]/hero:opacity-0 group-[:not([data-phase=load])]/hero:blur-lg">{count}%</div>
+            <div role="status" aria-label="Loading" className="absolute inset-x-0 bottom-12 flex justify-center gap-3 [transition:opacity_0.6s,visibility_0.6s] group-[:not([data-phase=load])]/hero:invisible group-[:not([data-phase=load])]/hero:opacity-0">
+                {[0, 1, 2].map((n) => <i key={n} className="size-2.5 animate-bounce rounded-full bg-[#4a342c]" style={{ animationDelay: `${n * 0.15}s` }} />)}
+            </div>
         </>
     );
 }
