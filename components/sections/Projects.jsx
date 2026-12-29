@@ -170,7 +170,7 @@ export default function Projects() {
                     {PROJECTS.map((p, n) => <div key={p.img} data-mark className="group flex items-center gap-[0.6rem] opacity-40 transition-opacity duration-500 data-[on=true]:opacity-100"><i className="h-px w-[1.6rem] bg-current [transition:width_0.5s_var(--ease-soft)] group-data-[on=true]:w-[2.6rem]" />{String(n + 1).padStart(2, "0")}</div>)}
                 </div>
 
-                <div data-outro className={`${LAYER} bg-black text-[#f7f4ee] will-change-transform`} style={{ visibility: "hidden" }}>
+                <div data-outro className={`${LAYER} overflow-hidden bg-black text-[#f7f4ee] will-change-transform`} style={{ visibility: "hidden" }}>
                     <Vines />
                     <div className="absolute left-[16%] top-[45%] max-w-[min(52rem,84vw)] max-md:left-[8%]">
                         <h2 className="max-w-none text-[clamp(2rem,4.4vw,5rem)] font-normal uppercase leading-[1.15] [font-family:FashionNorsa,serif]">
