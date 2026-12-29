@@ -206,7 +206,7 @@ export default function About() {
     }, []);
 
     return (
-        <section ref={root} id="about" className="relative h-[1200vh] bg-green text-cream">
+        <section ref={root} id="about" className="relative h-[800vh] bg-green text-cream max-md:h-[600vh]">
             <div className="sticky top-0 h-lvh overflow-hidden">
                 <canvas className="absolute inset-0 size-full" aria-hidden="true" />
 
@@ -216,7 +216,7 @@ export default function About() {
                             <Line className="text-[1rem] leading-[1.7]">{text}</Line>
                         </div>
                     ))}
-    
+
                     <div data-from=".15" data-to=".32" className="absolute bottom-[6%] left-[44vw] right-[4vw] top-[14%] grid grid-cols-[1.15fr_1fr] items-center gap-[3vw] max-md:left-6 max-md:right-6 max-md:top-[46%] max-md:grid-cols-1">
                         <div>
                             <h2 className={`${TITLE}`}><Line>Every detail</Line><Line>earns its</Line><Line>place.</Line></h2>
@@ -224,7 +224,7 @@ export default function About() {
                         </div>
                         <Photo name="courtyard-1" alt="Courtyard entrance with a tall glass door" className="h-full max-h-[70vh] max-md:hidden" />
                     </div>
-    
+
                     <div data-from=".45" data-to=".62" className="absolute bottom-[6%] left-[4vw] right-[40vw] top-[14%] flex flex-col justify-center gap-8 max-md:left-6 max-md:right-6 max-md:top-[46%]">
                         <div>
                             <h2 className={`${TITLE}`}><Line>Light, stone</Line><Line>and timber.</Line></h2>
@@ -235,7 +235,7 @@ export default function About() {
                             <Photo name="courtyard-3" alt="Dhimahi courtyard detail" className="mt-8 flex-1" />
                         </div>
                     </div>
-    
+
                     <div data-from=".72" data-to=".89" className="absolute bottom-[6%] left-[46vw] right-[5vw] top-[14%] flex flex-col justify-center max-md:left-6 max-md:right-6 max-md:top-[46%]">
                         <ul>
                             {VALUES.map(([title, text], i) => (

@@ -50,14 +50,14 @@ export default function Header() {
                 <a href="#" className="text-2xl tracking-[0.35em] max-md:text-[1.15rem]" onClick={(e) => navigate(e, "#")}>DHIMAHI</a>
                 <div className="flex items-center gap-4">
                     <a href="#contact" className={`${PILL} px-6 max-md:hidden`} onClick={(e) => navigate(e, "#contact")}>ENQUIRE</a>
-                    <button ref={button} className={`${PILL} group/burger gap-4 px-5`} onClick={() => (open ? close() : setOpen(true))}
+                    <button ref={button} className={`${PILL} group/burger gap-4 px-5 max-md:w-[3.2rem] max-md:justify-center max-md:px-0`} onClick={() => (open ? close() : setOpen(true))}
                         aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"}>
                         <span className="grid h-[1.2em] overflow-hidden text-left leading-[1.2em] max-md:hidden" aria-hidden="true">
                             <b className={WORD}>MENU</b><b className={WORD}>CLOSE</b>
                         </span>
                         <span className="relative h-3 w-[26px]" aria-hidden="true">
                             <i className={`${LINE} top-px w-full group-data-[open=true]/header:rotate-45`} />
-                            <i className={`${LINE} top-[10px] w-[60%] group-hover/burger:w-full group-data-[open=true]/header:w-full group-data-[open=true]/header:-rotate-45`} />
+                            <i className={`${LINE} top-[10px] w-[60%] max-md:w-full group-hover/burger:w-full group-data-[open=true]/header:w-full group-data-[open=true]/header:-rotate-45`} />
                         </span>
                     </button>
                 </div>
