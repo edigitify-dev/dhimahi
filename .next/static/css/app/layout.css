@@ -530,6 +530,9 @@ font-display: swap;
   .bottom-\[9svh\] {
     bottom: 9svh;
   }
+  .bottom-\[calc\(100lvh-100dvh\)\] {
+    bottom: calc(100lvh - 100dvh);
+  }
   .left-0 {
     left: 0px;
   }
@@ -694,6 +697,9 @@ font-display: swap;
   .h-\[1200vh\] {
     height: 1200vh;
   }
+  .h-\[max\(100lvh\,56\.25vw\)\] {
+    height: max(100lvh, 56.25vw);
+  }
   .h-\[max\(100svh\,56\.25vw\)\] {
     height: max(100svh, 56.25vw);
   }
@@ -703,8 +709,14 @@ font-display: swap;
   .h-auto {
     height: auto;
   }
+  .h-dvh {
+    height: 100dvh;
+  }
   .h-full {
     height: 100%;
+  }
+  .h-lvh {
+    height: 100lvh;
   }
   .h-px {
     height: 1px;
@@ -741,6 +753,9 @@ font-display: swap;
   }
   .w-\[60\%\] {
     width: 60%;
+  }
+  .w-\[max\(100vw\,177\.78lvh\)\] {
+    width: max(100vw, 177.78lvh);
   }
   .w-\[max\(100vw\,177\.78svh\)\] {
     width: max(100vw, 177.78svh);

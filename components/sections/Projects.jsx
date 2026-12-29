@@ -7,7 +7,7 @@ import { clamp } from "@/lib/math";
 import Vines from "@/components/ui/Vines";
 
 const font = Mulish({ subsets: ["latin"] });
-const src = (name) => `/images/${name}.png`;
+const src = (name) => `/images/${name}.webp`;
 const LAYER = "absolute inset-0 size-full";
 const IMG = `${LAYER} object-cover`;
 const MASK = "block overflow-hidden";
@@ -126,7 +126,7 @@ export default function Projects() {
 
     return (
         <section ref={root} id="projects" aria-label="Featured projects" className={`${font.className} relative bg-black text-[#f7f4ee]`} style={{ height: `${(END + 1) * 100}vh` }}>
-            <div className="sticky top-0 h-svh overflow-hidden">
+            <div className="sticky top-0 h-lvh overflow-hidden">
                 {/* FashionNorsa: put the font file in public/fonts */}
                 <style>{`@font-face { font-family: FashionNorsa; src: url(/fonts/FashionNorsa.otf) format(opentype), url(/fonts/FashionNorsa.ttf) format(truetype); font-display: swap; }`}</style>
                 <div className={LAYER}><img className={`${IMG} scale-[1.15] opacity-[0.12] blur-[40px]`} src={src(PROJECTS[0].img)} alt="" /></div>
@@ -150,7 +150,7 @@ export default function Projects() {
                         </div>
                         <div data-shade className={`${LAYER} bg-[image:linear-gradient(to_top,#000a,transparent_50%),linear-gradient(to_right,#0006,transparent_35%)]`} />
                         {p.gallery?.map((g) => <img key={g} data-gallery className="absolute left-1/2 top-0 h-[86%] w-[30vw] object-cover will-change-transform max-md:left-[18vw] max-md:h-[70%] max-md:w-[72vw]" style={{ transform: "translateY(100vh)" }} src={src(g)} alt="" />)}
-                        <div className="absolute bottom-0 left-0 right-[2.5vw] flex items-end justify-between gap-4 max-md:flex-col max-md:items-start">
+                        <div className="absolute bottom-[calc(100lvh-100dvh)] left-0 right-[2.5vw] flex items-end justify-between gap-4 max-md:flex-col max-md:items-start">
                             <div>
                                 <span className={MASK}><span data-rise className={`${RISE} ml-[1.6vw] text-[0.85rem]`}>{p.place}</span></span>
                                 <h3 aria-label={p.name} className={`${MASK} text-[clamp(2.6rem,7.6vw,9rem)] font-normal uppercase leading-[0.98] [font-family:inherit]`}>{p.name.split(" ").map((word, w) => (

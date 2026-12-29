@@ -65,7 +65,7 @@ const CAPTIONS = [
 const VALUES = [["Honest materials", "Chosen to age gracefully."], ["Generous light", "Rooms planned around the sun."], ["Everyday living", "Layouts that suit real routines."], ["Lasting value", "Beautiful long after handover."]];
 
 const Line = ({ children, className = "" }) => <span className="block overflow-hidden pb-[0.08em]"><span data-rise className={`block will-change-transform ${className}`}>{children}</span></span>;
-const Photo = ({ name, alt, className }) => <div data-img className={`overflow-hidden ${className}`}><img src={`/images/${name}.png`} alt={alt} className="size-full object-cover will-change-transform" /></div>;
+const Photo = ({ name, alt, className }) => <div data-img className={`overflow-hidden ${className}`}><img src={`/images/${name}.webp`} alt={alt} className="size-full object-cover will-change-transform" /></div>;
 const TITLE = "font-serif text-[clamp(2rem,4.6vw,5rem)] leading-[1.05]";
 const BODY = "max-w-[40ch] text-[clamp(0.9rem,1.1vw,1.1rem)] leading-[1.75] opacity-80";
 
@@ -207,52 +207,56 @@ export default function About() {
 
     return (
         <section ref={root} id="about" className="relative h-[1200vh] bg-green text-cream">
-            <div className="sticky top-0 h-svh overflow-hidden">
+            <div className="sticky top-0 h-lvh overflow-hidden">
                 <canvas className="absolute inset-0 size-full" aria-hidden="true" />
 
-                {CAPTIONS.map(([from, to, place, text]) => (
-                    <div key={text} data-from={from} data-to={to} className={`absolute max-md:inset-x-6 max-md:bottom-[5%] md:w-[min(22rem,26vw)] ${place}`}>
-                        <Line className="text-[1rem] leading-[1.7]">{text}</Line>
+                <div className="absolute inset-x-0 top-0 h-dvh">
+                    {CAPTIONS.map(([from, to, place, text]) => (
+                        <div key={text} data-from={from} data-to={to} className={`absolute max-md:inset-x-6 max-md:bottom-[5%] md:w-[min(22rem,26vw)] ${place}`}>
+                            <Line className="text-[1rem] leading-[1.7]">{text}</Line>
+                        </div>
+                    ))}
+    
+                    <div data-from=".15" data-to=".32" className="absolute bottom-[6%] left-[44vw] right-[4vw] top-[14%] grid grid-cols-[1.15fr_1fr] items-center gap-[3vw] max-md:left-6 max-md:right-6 max-md:top-[46%] max-md:grid-cols-1">
+                        <div>
+                            <h2 className={`${TITLE}`}><Line>Every detail</Line><Line>earns its</Line><Line>place.</Line></h2>
+                            <Line className={`${BODY} mt-6`}>Dhimahi develops residential and commercial spaces with a simple rule, from the first sketch to the last handle.</Line>
+                        </div>
+                        <Photo name="courtyard-1" alt="Courtyard entrance with a tall glass door" className="h-full max-h-[70vh] max-md:hidden" />
                     </div>
-                ))}
-
-                <div data-from=".15" data-to=".32" className="absolute bottom-[6%] left-[44vw] right-[4vw] top-[14%] grid grid-cols-[1.15fr_1fr] items-center gap-[3vw] max-md:left-6 max-md:right-6 max-md:top-[46%] max-md:grid-cols-1">
-                    <div>
-                        <h2 className={`${TITLE}`}><Line>Every detail</Line><Line>earns its</Line><Line>place.</Line></h2>
-                        <Line className={`${BODY} mt-6`}>Dhimahi develops residential and commercial spaces with a simple rule, from the first sketch to the last handle.</Line>
+    
+                    <div data-from=".45" data-to=".62" className="absolute bottom-[6%] left-[4vw] right-[40vw] top-[14%] flex flex-col justify-center gap-8 max-md:left-6 max-md:right-6 max-md:top-[46%]">
+                        <div>
+                            <h2 className={`${TITLE}`}><Line>Light, stone</Line><Line>and timber.</Line></h2>
+                            <Line className={`${BODY} mt-5`}>Warm materials and open courtyards, so that spaces stay calm, bright and comfortable through the day.</Line>
+                        </div>
+                        <div className="flex h-[36vh] gap-[1.5vw] max-md:h-[18vh]">
+                            <Photo name="courtyard-2" alt="Dhimahi courtyard" className="flex-1" />
+                            <Photo name="courtyard-3" alt="Dhimahi courtyard detail" className="mt-8 flex-1" />
+                        </div>
                     </div>
-                    <Photo name="courtyard-1" alt="Courtyard entrance with a tall glass door" className="h-full max-h-[70vh] max-md:hidden" />
-                </div>
-
-                <div data-from=".45" data-to=".62" className="absolute bottom-[6%] left-[4vw] right-[40vw] top-[14%] flex flex-col justify-center gap-8 max-md:left-6 max-md:right-6 max-md:top-[46%]">
-                    <div>
-                        <h2 className={`${TITLE}`}><Line>Light, stone</Line><Line>and timber.</Line></h2>
-                        <Line className={`${BODY} mt-5`}>Warm materials and open courtyards, so that spaces stay calm, bright and comfortable through the day.</Line>
+    
+                    <div data-from=".72" data-to=".89" className="absolute bottom-[6%] left-[46vw] right-[5vw] top-[14%] flex flex-col justify-center max-md:left-6 max-md:right-6 max-md:top-[46%]">
+                        <ul>
+                            {VALUES.map(([title, text], i) => (
+                                <li key={title} className="border-t border-cream/20 py-[2.2vh]">
+                                    <Line><span className="mr-5 align-middle text-[0.75rem] text-[#f5cb8a]">0{i + 1}</span><span className="font-serif text-[clamp(1.5rem,3vw,3.2rem)]">{title}</span></Line>
+                                    <Line className={`${BODY} md:ml-10`}>{text}</Line>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    <div className="flex h-[36vh] gap-[1.5vw] max-md:h-[18vh]">
-                        <Photo name="courtyard-2" alt="Dhimahi courtyard" className="flex-1" />
-                        <Photo name="courtyard-3" alt="Dhimahi courtyard detail" className="mt-8 flex-1" />
-                    </div>
-                </div>
-
-                <div data-from=".72" data-to=".89" className="absolute bottom-[6%] left-[46vw] right-[5vw] top-[14%] flex flex-col justify-center max-md:left-6 max-md:right-6 max-md:top-[46%]">
-                    <ul>
-                        {VALUES.map(([title, text], i) => (
-                            <li key={title} className="border-t border-cream/20 py-[2.2vh]">
-                                <Line><span className="mr-5 align-middle text-[0.75rem] text-[#f5cb8a]">0{i + 1}</span><span className="font-serif text-[clamp(1.5rem,3vw,3.2rem)]">{title}</span></Line>
-                                <Line className={`${BODY} md:ml-10`}>{text}</Line>
-                            </li>
-                        ))}
-                    </ul>
                 </div>
 
                 <div data-photo className="absolute inset-0 overflow-hidden opacity-0">
-                    <img src="/images/about.png" alt="Stone and timber entrance detail" className="size-full object-cover" />
+                    <img src="/images/about.webp" alt="Stone and timber entrance detail" className="size-full object-cover" />
                     <div className="absolute inset-0 bg-[image:linear-gradient(to_top,#10261fee,transparent_65%)]" />
                 </div>
-                <div data-copy className="absolute bottom-[8%] left-[5vw] right-[5vw] opacity-0">
-                    <h2>We build places that stay beautiful long after the keys are handed over.</h2>
-                    <p className="mt-4 max-w-[46ch]">Dhimahi develops residential and commercial spaces with a simple rule: every detail should earn its place.</p>
+                <div className="absolute inset-x-0 top-0 h-dvh">
+                    <div data-copy className="absolute bottom-[8%] left-[5vw] right-[5vw] opacity-0">
+                        <h2>We build places that stay beautiful long after the keys are handed over.</h2>
+                        <p className="mt-4 max-w-[46ch]">Dhimahi develops residential and commercial spaces with a simple rule: every detail should earn its place.</p>
+                    </div>
                 </div>
             </div>
         </section>
