@@ -82,17 +82,22 @@ export default function About() {
         const el = root.current, view = el.querySelector("canvas"), ctx = view.getContext("2d");
         const photo = el.querySelector("[data-photo]"), copy = el.querySelector("[data-copy]");
         const chapters = [...el.querySelectorAll("[data-from]")];
-        let raf, now = null;
+        let raf, now = null, last = "";
 
         const draw = () => {
             raf = requestAnimationFrame(draw);
             const r = el.getBoundingClientRect(), h = innerHeight;
             if (r.top > h || r.bottom < 0) return void (now = null);
             const target = clamp((h * 0.5 - r.top) / (r.height - h * 0.5));
-            now = now === null ? target : now + (target - now) * 0.08;
+            now = now === null || Math.abs(target - now) < 0.0005 ? target : now + (target - now) * 0.08;
             const p = now;
 
-            const w = view.clientWidth, H = view.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+            const w = view.clientWidth, H = view.clientHeight, phone = w < 768;
+            const dpr = Math.min(devicePixelRatio, phone ? 1.25 : 2); // fewer pixels to fill on phones
+            // nothing moved since the last frame, so there is nothing to redraw
+            const key = `${p}|${w}|${H}`;
+            if (key === last) return;
+            last = key;
             if (view.width !== Math.round(w * dpr) || view.height !== Math.round(H * dpr)) { view.width = w * dpr; view.height = H * dpr; }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, w, H);
@@ -159,7 +164,7 @@ export default function About() {
                         g.addColorStop(1, `rgb(${22 + 190 * lit},${36 + 92 * lit},${40 + 10 * lit})`);
                         ctx.fillStyle = g;
                         ctx.shadowColor = `rgba(255,190,100,${0.8 * lit})`;
-                        ctx.shadowBlur = 28 * lit * size;
+                        ctx.shadowBlur = phone ? 0 : 28 * lit * size; // blur is very slow on phones
                     }
                     trace(q);
                     ctx.fill();

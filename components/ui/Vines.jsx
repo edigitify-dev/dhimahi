@@ -67,7 +67,7 @@ export default function Vines() {
     return (
         <>
             <video ref={video} src="/videos/vine.webm" muted loop playsInline preload="auto" className="pointer-events-none absolute size-px opacity-0" />
-            <canvas ref={canvas} width="0" height="0" aria-hidden="true" className="pointer-events-none absolute -top-[3vw] left-0 h-auto w-full" />
+            <canvas ref={canvas} width="0" height="0" aria-hidden="true" className="pointer-events-none absolute -top-[3vw] left-0 h-auto w-full max-md:-left-[60%] max-md:w-[220%] max-md:max-w-none" />
         </>
     );
 }
